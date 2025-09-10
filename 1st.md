@@ -1,89 +1,4 @@
 
-# Single Number  (136)
-
-```cpp
-class Solution {
-public:
-    int singleNumber(vector<int>& nums) {
-        int ans = 0;
-        for(int i : nums){
-             ans ^= i;
-        }
-        return ans;
-    }
-};
-```
-
-# Single Number 2 (137)
-
-```cpp
-class Solution {
-public:
-    int singleNumber(vector<int>& nums) {
-        unordered_map<int,int> freq;
-        int res = 0;
-        for(int i : nums){
-            freq[i]++;
-        }
-
-
-        for(auto pair : freq){
-            if(pair.second == 1){  // pair.second return the freq of each element
-                res = pair.first;  // pair.first return the elementp
-            }
-        }
-
-        return res;
-    }
-};
-```
-
-# Single Number 3 (260)
-
-```cpp
-class Solution {
-public:
-    vector<int> singleNumber(vector<int>& nums) {
-        unordered_map<int,int> frq; 
-        vector<int>res;
-       for(int i : nums){
-        frq[i]++;
-       } 
-
-       for(auto pair : frq){
-        if(pair.second == 1){
-           res.push_back(pair.first);
-        }
-       }
-       
-       return res;
-    }
-};
-```
-
-# Maximum Subarray (153)
-```cpp
-class Solution {
-public:
-    int maxSubArray(vector<int>& nums) {
-
-        int maxSum  = INT_MIN;
-        int currSum = 0;
-
-        for(int ele: nums){
-            currSum += ele ;
-            maxSum = max(maxSum, currSum);
-
-            if(currSum < 0){
-                currSum = 0;
-            }
-        }
-        return maxSum;
-        
-    }
-};
-```
-
 # Two Sum (1) 
 
 ```cpp
@@ -221,6 +136,92 @@ public:
         }
  		 
      return ans;
+    }
+};
+```
+
+
+# Single Number  (136)
+
+```cpp
+class Solution {
+public:
+    int singleNumber(vector<int>& nums) {
+        int ans = 0;
+        for(int i : nums){
+             ans ^= i;
+        }
+        return ans;
+    }
+};
+```
+
+# Single Number 2 (137)
+
+```cpp
+class Solution {
+public:
+    int singleNumber(vector<int>& nums) {
+        unordered_map<int,int> freq;
+        int res = 0;
+        for(int i : nums){
+            freq[i]++;
+        }
+
+
+        for(auto pair : freq){
+            if(pair.second == 1){  // pair.second return the freq of each element
+                res = pair.first;  // pair.first return the elementp
+            }
+        }
+
+        return res;
+    }
+};
+```
+
+# Single Number 3 (260)
+
+```cpp
+class Solution {
+public:
+    vector<int> singleNumber(vector<int>& nums) {
+        unordered_map<int,int> frq; 
+        vector<int>res;
+       for(int i : nums){
+        frq[i]++;
+       } 
+
+       for(auto pair : frq){
+        if(pair.second == 1){
+           res.push_back(pair.first);
+        }
+       }
+       
+       return res;
+    }
+};
+```
+
+# Maximum Subarray (153)
+```cpp
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+
+        int maxSum  = INT_MIN;
+        int currSum = 0;
+
+        for(int ele: nums){
+            currSum += ele ;
+            maxSum = max(maxSum, currSum);
+
+            if(currSum < 0){
+                currSum = 0;
+            }
+        }
+        return maxSum;
+        
     }
 };
 ```
