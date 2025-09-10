@@ -635,3 +635,242 @@ public:
     }
 };
 ```
+
+# Product of array except self (238)
+
+```cpp
+class Solution {
+public:
+    vector<int> productExceptSelf(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> left(n,1);
+         vector<int> right(n,1);
+
+        for(int i =1; i<n; i++){
+            left[i] = left[ i -1] * nums[i-1];
+        }
+
+        for(int i = n-2; i>=0; i--){
+            right[i] = right[i+1] * nums[i+1];
+        }
+
+        for(int i =0; i<n; i++){
+            nums[i] = right[i] * left[i];
+        }
+
+    return nums;
+    }
+};
+```
+
+# Bulb switcher (319)
+
+```cpp
+class Solution {
+public:
+    int bulbSwitch(int n) {
+        
+        int count = 0 ;
+        int i = 1 ;
+
+        while(i*i<=n){
+            count++;
+            i++;
+        }
+        return count ;
+        
+    }
+};
+```
+
+#  Largest Number At Least Twice of Others(747)
+
+```cpp
+class Solution {
+public:
+    int dominantIndex(vector<int>& nums) {
+        
+        int maxEle = 0;
+        int secondMax = 0;
+        int index = -1;
+        for(int i =0; i<nums.size(); i++){
+            if(nums[i]>maxEle){
+                maxEle = nums[i];
+                index = i;
+            }
+          
+        }
+
+         for(int i =0; i<nums.size(); i++){
+             if(nums[i] > secondMax && nums[i] < maxEle){
+                secondMax = nums[i];
+            }
+        }
+    
+    if(2*secondMax <= maxEle){
+        return index;
+    } 
+        return -1;
+    }
+};
+```
+#  Increasing Triplet Subsequence (334)
+
+```cpp
+class Solution {
+public:
+    bool increasingTriplet(vector<int>& nums) {
+        
+        int i = INT_MAX;
+         int j = INT_MAX;
+          int k = INT_MAX;
+
+          for(int a =0; a<nums.size(); a++){
+
+            if(i >= nums[a]){
+                i = nums[a];
+            }else if( j >= nums[a]){
+                j = nums[a];
+            }else{
+                k = nums[a];
+                return true;
+            }
+          }
+
+        return false;
+    }
+};
+```
+
+# Maximum ascending subarray sum (1900)
+
+```cpp
+class Solution {
+public:
+    int maxAscendingSum(vector<int>& nums) {
+        
+        int currSum = nums[0];
+        int maxSum = nums[0];
+   
+
+        for(int i =1; i<nums.size(); i++){
+
+            if(nums[i-1]<nums[i]){
+                currSum =  currSum + nums[i];
+            }else{
+                 maxSum = max(maxSum , currSum);
+                currSum = nums[i];
+            }
+             maxSum = max(maxSum , currSum);
+        }
+        return maxSum;
+    }
+};
+
+```
+
+#  Find Lucky Integer in an Array (1394)
+
+```cpp
+class Solution {
+public:
+    int findLucky(vector<int>& arr) {
+         unordered_map<int, int> u;
+         
+         for(int i : arr){
+            u[i]++;
+         }
+
+        int ans = -1;
+
+        for(auto i : u){
+            int key = i.first;
+            int freq = i.second;
+
+            if(key == freq){
+                ans = max(key,ans);
+            }
+        }
+
+         return ans;
+    }
+};
+```
+
+# Binary Search (704)
+
+```cpp
+class Solution {
+public:
+    int search(vector<int>& nums, int target) {
+        int left = 0;
+        int right = nums.size() - 1;
+
+        while(left <= right){
+             int mid = left + (right - left)/2;
+
+            if(nums[mid] == target){
+                return mid;
+            }else if(nums[mid]> target){
+                right = mid - 1;
+            }else{
+                left = mid +1;
+            }
+        }
+
+        return -1;
+    }
+};
+```
+# Middle of the Linked List (876)
+
+```cpp
+class Solution {
+public:
+    ListNode* middleNode(ListNode* head) {
+        int count = 0;
+        ListNode *temp =head;
+        while(temp){
+            count++;
+            temp = temp->next;
+        }
+
+        for(int i =1; i<((count/2) + 1) && head!=nullptr; i++){
+            head = head->next;
+        }
+        return head;
+    }
+};
+```
+
+# FInd the middle index in array (1991)
+
+```cpp
+class Solution {
+public:
+    int findMiddleIndex(vector<int>& nums) {
+        int totalSum = 0;
+        int leftSum = 0;
+        int rightSum = 0;
+
+        if(nums.size() == 1){
+            return 0;
+        }
+
+        
+        for(int i =0; i<nums.size(); i++){
+            totalSum += nums[i];
+        }
+
+        for(int i = 0; i<nums.size(); i++){
+            rightSum = totalSum - leftSum - nums[i];
+            if(leftSum == rightSum){
+            return i;
+        }
+         leftSum += nums[i];
+        }
+
+        return -1;
+    }
+};
+```
